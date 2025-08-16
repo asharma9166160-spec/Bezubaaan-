@@ -2,124 +2,65 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Bezubaan — Give Voice to the Voiceless</title>
 <meta name="description" content="Bezubaan: a gentle, action-first platform to rescue, feed, treat and rehome voiceless animals in India." />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1b1612;
-    --muted:#6e5a48;
-    --cream:#fcf7f1;
-    --paper:#fffaf3;
-    --card:#ffffff;
-    --brand:#7a4b2e;         /* earthy brown */
-    --accent:#ff995c;        /* sunset orange */
-    --accent-2:#ffcf87;      /* warm peach */
-    --ok:#2d7c4d;            /* healing green */
-    --bad:#c43d3d;           /* alert red */
-    --ring:0 0 0 4px rgba(255,153,92,.25);
+    --ink:#1b1612; --muted:#6e5a48; --cream:#fcf7f1; --paper:#fffaf3; --card:#ffffff;
+    --brand:#7a4b2e; --accent:#ff995c; --accent-2:#ffcf87; --ok:#2d7c4d; --bad:#c43d3d; --ring:0 0 0 4px rgba(255,153,92,.25);
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
   a{color:var(--brand)}
   img{max-width:100%}
   .container{max-width:1100px;margin:auto;padding:0 16px}
-  header{
-    position:sticky;top:0;background:rgba(255,255,255,.85);
-    backdrop-filter:blur(10px);border-bottom:1px solid #ecdcc8;z-index:20;
-  }
+  header{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #ecdcc8;z-index:20}
   .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
   .brand{display:flex;gap:10px;align-items:center}
-  .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
-    background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent) 70%);
-    box-shadow:0 6px 18px rgba(0,0,0,.12);
-  }
+  .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background: radial-gradient(circle at 30% 30%, var(--accent-2), var(--accent) 70%);box-shadow:0 6px 18px rgba(0,0,0,.12);}
   .brand h1{font-family:Caveat,system-ui;font-size:32px;color:var(--brand);margin:0}
   nav a{font-weight:600;text-decoration:none;margin:0 10px;color:#4a3427}
   .cta{background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer}
-  .cta:focus{outline:none;box-shadow:var(--ring)}
   .btn{border:1px solid #eadbca;border-radius:12px;background:#fff;padding:8px 12px;cursor:pointer;font-weight:600}
-  .btn:hover{background:#fff7ee}
-  .btn.ok{border-color:#cfe7d6}
-  .btn.bad{border-color:#f3c9c9}
+  .btn.ok{border-color:#cfe7d6} .btn.bad{border-color:#f3c9c9}
   .select,input,textarea{width:100%;padding:11px;border:1px solid #e8d9c9;border-radius:12px;background:#fff;font:inherit}
-  textarea{min-height:110px;resize:vertical}
-  label{font-size:13px;color:#6b5748}
-  .muted{color:var(--muted);font-size:13px}
-  .sr-only{position:absolute;left:-9999px}
+  textarea{min-height:110px;resize:vertical} label{font-size:13px;color:#6b5748}
+  .muted{color:var(--muted);font-size:13px} .sr-only{position:absolute;left:-9999px}
   /* hero */
-  .hero{
-    position:relative;overflow:hidden;
-    background: radial-gradient(1200px 600px at -10% -10%, #fff, transparent 60%),
-                radial-gradient(1200px 600px at 110% -20%, #fff3e6, transparent 60%),
-                var(--paper);
-  }
-  .blob, .blob2{
-    position:absolute;filter:blur(30px);opacity:.5;pointer-events:none;z-index:0
-  }
-  .blob{width:420px;height:420px;left:-60px;top:-60px;background:conic-gradient(from 90deg, #ffd9a6, #ffa56e, #ffd9a6);border-radius:42% 58% 60% 40%/55% 45% 55% 45%;
-    animation:blob 18s ease-in-out infinite;
-  }
-  .blob2{width:420px;height:420px;right:-80px;top:-80px;background:conic-gradient(from 0deg, #d6f7e0, #fff1c7, #ffd0bf, #d6f7e0);
-    border-radius:60% 40% 58% 42%/40% 60% 40% 60%; animation:blob 22s ease-in-out infinite reverse;
-  }
+  .hero{position:relative;overflow:hidden;background: radial-gradient(1200px 600px at -10% -10%, #fff, transparent 60%), radial-gradient(1200px 600px at 110% -20%, #fff3e6, transparent 60%), var(--paper);}
+  .blob, .blob2{position:absolute;filter:blur(30px);opacity:.5;pointer-events:none;z-index:0}
+  .blob{width:420px;height:420px;left:-60px;top:-60px;background:conic-gradient(from 90deg, #ffd9a6, #ffa56e, #ffd9a6);border-radius:42% 58% 60% 40%/55% 45% 55% 45%;animation:blob 18s ease-in-out infinite;}
+  .blob2{width:420px;height:420px;right:-80px;top:-80px;background:conic-gradient(from 0deg, #d6f7e0, #fff1c7, #ffd0bf, #d6f7e0);border-radius:60% 40% 58% 42%/40% 60% 40% 60%;animation:blob 22s ease-in-out infinite reverse;}
   @keyframes blob{ 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(18px) rotate(10deg)} }
   .hero-wrap{position:relative;z-index:1;display:grid;gap:16px;padding:28px 0}
   .tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #eadfd4;border-radius:999px;padding:6px 10px;font-size:13px;color:#5b4637}
-  .hero h2{font-size:36px;line-height:1.1;margin:6px 0 4px}
-  .hero p{color:#4a3a2c;margin:0}
-  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .hero img{width:100%;border-radius:18px;object-fit:cover;max-height:360px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+  .hero h2{font-size:36px;line-height:1.1;margin:6px 0 4px} .hero p{color:#4a3a2c;margin:0}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px} .hero img{width:100%;border-radius:18px;object-fit:cover;max-height:360px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
   @media(min-width:880px){ .hero-wrap{grid-template-columns:1.2fr .8fr} }
-
   /* cards & grid */
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin:16px 0 24px}
   .card{background:var(--card);border:1px solid #ecdcc8;border-radius:16px;padding:14px;box-shadow:0 8px 26px rgba(93,59,30,.06)}
-  .card h3{margin:4px 0 8px}
-  .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff2e0;border:1px solid #ffd7a8;color:#7a4d00;font-size:12px}
-  .progress{height:9px;background:#f3eadf;border-radius:999px;overflow:hidden}
-  .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffb46f);width:0%}
-
+  .card h3{margin:4px 0 8px} .pill{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff2e0;border:1px solid #ffd7a8;color:#7a4d00;font-size:12px}
+  .progress{height:9px;background:#f3eadf;border-radius:999px;overflow:hidden} .progress > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#ffb46f);width:0%}
   /* mascot (SVG) */
-  .mascot{width:120px;height:auto}
-  .floaty{animation:float 4.2s ease-in-out infinite}
+  .mascot{width:120px;height:auto} .floaty{animation:float 4.2s ease-in-out infinite}
   @keyframes float{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-
-  /* hearts */
   .heart{position:absolute;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .3s, transform .3s}
-  .heart.show{opacity:.9;transform:scale(1)}
-  .hearts-area{position:relative}
-
-  /* list */
-  .list{display:grid;gap:10px}
-  .animal{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center}
-  .animal img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:1px solid #eedfce}
-  .role-badges{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-  .role-badges .pill{background:#eef6ff;border-color:#cfe3ff;color:#194e80}
-
-  /* reveal */
-  .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease}
-  .reveal.show{opacity:1; transform:none}
-
-  /* ticker */
-  .ticker{white-space:nowrap;overflow:hidden;border-top:1px dashed #e9dccf;padding:8px 0}
-  .ticker .inner{display:inline-block;padding-left:100%;animation:t 16s linear infinite}
-  @keyframes t{to{transform:translateX(-100%)}}
-
-  /* toast */
-  .toast{
-    position:fixed;left:50%;top:16px;transform:translateX(-50%);
-    background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50
-  }
+  .heart.show{opacity:.9;transform:scale(1)} .hearts-area{position:relative}
+  .list{display:grid;gap:10px} .animal{display:grid;grid-template-columns:100px 1fr;gap:10px;align-items:center} .animal img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:1px solid #eedfce}
+  .role-badges{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0} .role-badges .pill{background:#eef6ff;border-color:#cfe3ff;color:#194e80}
+  .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease} .reveal.show{opacity:1; transform:none}
+  .ticker{white-space:nowrap;overflow:hidden;border-top:1px dashed #e9dccf;padding:8px 0} .ticker .inner{display:inline-block;padding-left:100%;animation:t 16s linear infinite} @keyframes t{to{transform:translateX(-100%)}}
+  .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50}
   .toast.show{opacity:1;pointer-events:auto}
-
-  /* accessibility: reduce motion */
-  @media (prefers-reduced-motion: reduce){
-    .blob,.blob2,.floaty,.ticker .inner{animation:none}
-    .reveal{transition:none}
-  }
+  @media (prefers-reduced-motion: reduce){ .blob,.blob2,.floaty,.ticker .inner{animation:none} .reveal{transition:none} }
+  /* donation modal */
+  .thankModal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.45);z-index:999;opacity:0;pointer-events:none;transition:opacity .18s}
+  .thankModal.show{opacity:1;pointer-events:auto}
+  .thankCard{background:#fff;border-radius:12px;padding:18px;max-width:360px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.22)}
 </style>
 </head>
 <body>
@@ -127,7 +68,6 @@
   <div class="container nav">
     <div class="brand">
       <div class="logo hearts-area" aria-hidden="true" onclick="burstHearts(event)">
-        <!-- paw-heart mascot -->
         <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
           <g class="floaty">
             <path d="M24 44c-7-5-10-10-10-15 0-6 4-10 9-10 3 0 6 2 7 4 1-2 4-4 7-4 5 0 9 4 9 10 0 5-3 10-10 15l-6 4-6-4z" fill="#ff8f66" stroke="#7a4b2e" stroke-width="1.5"/>
@@ -201,16 +141,26 @@
         <button class="btn" onclick="customPay()">Custom</button>
         <a class="btn" href="https://wa.me/919166160770?text=I%20want%20to%20support%20Bezubaan%20monthly." target="_blank" rel="noopener">WhatsApp: Monthly</a>
       </div>
-      <div class="muted" style="margin-top:8px">UPI ID: <b id="upiShow">bezubaan@upi</b> • Replace with your real UPI.</div>
+      <div class="muted" style="margin-top:8px">UPI ID: <b id="upiShow">asharma9166160@okhdfcbank</b> • Replace with your real UPI.</div>
+      <!-- Quick Pay + QR -->
+      <div style="margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
+        <a id="directPayBtn" class="cta" href="#" onclick="directQuickPay(event)">Pay via UPI App</a>
+        <div style="text-align:center">
+          <div style="font-weight:700;margin-bottom:6px">Scan & Pay</div>
+          <img id="qrMajor" alt="UPI QR" style="width:160px;height:160px;border-radius:10px;border:8px solid #fff;background:#fff" />
+          <div class="muted" style="margin-top:6px;font-size:13px">UPI: <b id="upiText">asharma9166160@okhdfcbank</b></div>
+        </div>
+      </div>
     </div>
 
     <div id="pocket" class="card reveal" style="grid-column: span 12; background:#fffdf7">
       <h3>Pocket Help (₹20–₹100)</h3>
       <p class="muted">Small acts, big impact — perfect for students & anyone who wants to pitch in.</p>
       <div class="flex">
-        <button class="btn ok" onclick="pocket('meal',20)">₹20 • 1 Meal 🍲</button>
-        <button class="btn ok" onclick="pocket('med',50)">₹50 • Vaccine 💉</button>
-        <button class="btn ok" onclick="pocket('blanket',100)">₹100 • Blanket 🛏️</button>
+        <button class="btn ok" onclick="payUPI(20,'Pocket: Meal')">₹20 • 1 Meal 🍲</button>
+        <button class="btn ok" onclick="payUPI(50,'Pocket: Vaccine')">₹50 • Vaccine 💉</button>
+        <button class="btn ok" onclick="payUPI(100,'Pocket: Blanket')">₹100 • Blanket 🛏️</button>
+        <a class="btn" href="#" onclick="openQrDialog()">Scan QR</a>
         <a class="btn" href="https://wa.me/919166160770?text=Pocket%20Help:%20I%20want%20to%20give%20%20%E2%82%B920%2F50%2F100" target="_blank" rel="noopener">WhatsApp Now</a>
       </div>
       <div class="grid" style="margin-top:10px">
@@ -232,12 +182,10 @@
     <h3>Find a Home — Any Animal</h3>
     <div class="flex" style="margin-bottom:6px">
       <select class="select" id="filterType" aria-label="Animal type filter">
-        <option value="">All Types</option>
-        <option>Dog</option><option>Cat</option><option>Cow</option><option>Bird</option><option>Other</option>
+        <option value="">All Types</option><option>Dog</option><option>Cat</option><option>Cow</option><option>Bird</option><option>Other</option>
       </select>
       <select class="select" id="filterCity" aria-label="City filter">
-        <option value="">All Cities</option>
-        <option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Pune</option><option>Lucknow</option><option>Jaipur</option><option>Varanasi</option>
+        <option value="">All Cities</option><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Pune</option><option>Lucknow</option><option>Jaipur</option><option>Varanasi</option>
       </select>
       <button class="btn" onclick="renderAnimals()">Filter</button>
     </div>
@@ -252,45 +200,14 @@
     <p class="muted">Upload a photo, add details, and share your location. We’ll alert the nearest rescuer.</p>
     <form id="rescueForm" onsubmit="submitRescue(event)">
       <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:10px">
-        <div style="grid-column:span 6">
-          <label>Animal Type</label>
-          <select class="select" name="type" required>
-            <option>Dog</option><option>Cat</option><option>Cow</option><option>Bird</option><option>Other</option>
-          </select>
-        </div>
-        <div style="grid-column:span 6">
-          <label>Your Name</label>
-          <input name="name" placeholder="Your name" required />
-        </div>
-        <div style="grid-column:span 6">
-          <label>Phone (WhatsApp preferred)</label>
-          <input name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required />
-        </div>
-        <div style="grid-column:span 6">
-          <label>City</label>
-          <input name="city" placeholder="City" required />
-        </div>
-        <div style="grid-column:span 12">
-          <label>Description</label>
-          <textarea name="desc" placeholder="What happened? Visible wounds? Is animal safe to approach?"></textarea>
-        </div>
-        <div style="grid-column:span 6">
-          <label>Photo</label>
-          <input type="file" accept="image/*" name="photo" id="photo" onchange="previewImg(event)" />
-          <img id="preview" alt="" style="margin-top:6px;max-width:100%;border-radius:10px;display:none;border:1px solid #e7d8c8">
-        </div>
-        <div style="grid-column:span 6">
-          <label>Location</label>
-          <div class="flex">
-            <input id="loc" name="loc" placeholder="Click ‘Use My Location’" />
-            <button type="button" class="btn" onclick="getGeo()">Use My Location</button>
-          </div>
-          <small class="muted">We only use approximate coordinates for rescue dispatch.</small>
-        </div>
-        <div style="grid-column:span 12;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="cta" type="submit">Alert Nearest Rescuer</button>
-          <a class="btn bad" href="https://wa.me/919166160770?text=Emergency%20rescue%20needed!" target="_blank" rel="noopener">WhatsApp +91 9166160770</a>
-        </div>
+        <div style="grid-column:span 6"><label>Animal Type</label><select class="select" name="type" required><option>Dog</option><option>Cat</option><option>Cow</option><option>Bird</option><option>Other</option></select></div>
+        <div style="grid-column:span 6"><label>Your Name</label><input name="name" placeholder="Your name" required /></div>
+        <div style="grid-column:span 6"><label>Phone (WhatsApp preferred)</label><input name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required /></div>
+        <div style="grid-column:span 6"><label>City</label><input name="city" placeholder="City" required /></div>
+        <div style="grid-column:span 12"><label>Description</label><textarea name="desc" placeholder="What happened? Visible wounds? Is animal safe to approach?"></textarea></div>
+        <div style="grid-column:span 6"><label>Photo</label><input type="file" accept="image/*" name="photo" id="photo" onchange="previewImg(event)" /><img id="preview" alt="" style="margin-top:6px;max-width:100%;border-radius:10px;display:none;border:1px solid #e7d8c8"></div>
+        <div style="grid-column:span 6"><label>Location</label><div class="flex"><input id="loc" name="loc" placeholder="Click ‘Use My Location’" /><button type="button" class="btn" onclick="getGeo()">Use My Location</button></div><small class="muted">We only use approximate coordinates for rescue dispatch.</small></div>
+        <div style="grid-column:span 12;display:flex;gap:10px;flex-wrap:wrap"><button class="cta" type="submit">Alert Nearest Rescuer</button><a class="btn bad" href="https://wa.me/919166160770?text=Emergency%20rescue%20needed!" target="_blank" rel="noopener">WhatsApp +91 9166160770</a></div>
       </div>
     </form>
     <div class="muted" style="margin-top:8px">Emergency hotline (demo): <b id="hotline">+91 9166160770</b></div>
@@ -302,30 +219,15 @@
   <div class="card reveal">
     <h3>Join the Bezubaan Team</h3>
     <p>We welcome everyone — full-time, part-time, or volunteers. <b>Salary is based on workload & time</b>. Fuel/medicine reimbursements where applicable.</p>
-    <div class="role-badges">
-      <span class="pill">Rescue Person</span>
-      <span class="pill">Medcare (Vet/Assistant)</span>
-      <span class="pill">Food Provider</span>
-      <span class="pill">Shelter/Location Manager</span>
-      <span class="pill">Transport Helper</span>
-    </div>
+    <div class="role-badges"><span class="pill">Rescue Person</span><span class="pill">Medcare (Vet/Assistant)</span><span class="pill">Food Provider</span><span class="pill">Shelter/Location Manager</span><span class="pill">Transport Helper</span></div>
     <form id="jobForm" onsubmit="applyJob(event)" style="margin-top:12px">
       <div class="grid" style="grid-template-columns:repeat(12,1fr);gap:10px">
         <div style="grid-column:span 6"><label>Full Name</label><input name="name" required /></div>
         <div style="grid-column:span 6"><label>Phone (WhatsApp)</label><input name="phone" placeholder="10-digit" pattern="[0-9]{10}" required /></div>
         <div style="grid-column:span 6"><label>City</label><input name="city" required /></div>
-        <div style="grid-column:span 6"><label>Role</label>
-          <select class="select" name="role">
-            <option>Rescue Person</option><option>Medcare</option><option>Food Provider</option><option>Shelter/Location Manager</option><option>Transport Helper</option>
-          </select>
-        </div>
-        <div style="grid-column:span 12"><label>Experience / Skills</label>
-          <textarea name="skills" placeholder="Driving, first-aid, vet nurse, animal handling, etc."></textarea>
-        </div>
-        <div style="grid-column:span 12;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="cta" type="submit">Apply</button>
-          <button class="btn" type="button" onclick="applyWhatsApp()">Apply via WhatsApp</button>
-        </div>
+        <div style="grid-column:span 6"><label>Role</label><select class="select" name="role"><option>Rescue Person</option><option>Medcare</option><option>Food Provider</option><option>Shelter/Location Manager</option><option>Transport Helper</option></select></div>
+        <div style="grid-column:span 12"><label>Experience / Skills</label><textarea name="skills" placeholder="Driving, first-aid, vet nurse, animal handling, etc."></textarea></div>
+        <div style="grid-column:span 12;display:flex;gap:10px;flex-wrap:wrap"><button class="cta" type="submit">Apply</button><button class="btn" type="button" onclick="applyWhatsApp()">Apply via WhatsApp</button></div>
       </div>
     </form>
   </div>
@@ -343,19 +245,30 @@
 
 <footer class="container" style="padding:24px 0;color:#6e5a48">
   <div>© 2025 Bezubaan • Instagram | Facebook | YouTube</div>
-  <div>Contact: hello@bezubaan.org • UPI: <b id="upiShow2">bezubaan@upi</b></div>
+  <div>Contact: hello@bezubaan.org • UPI: <b id="upiShow2">asharma9166160@okhdfcbank</b></div>
 </footer>
+
+<!-- Thank you modal -->
+<div class="thankModal" id="thankModal" role="dialog" aria-hidden="true">
+  <div class="thankCard">
+    <div style="font-size:28px">🙏 Thank you!</div>
+    <div style="margin-top:8px" class="muted">Your kindness reaches a Bezubaan today.</div>
+    <div style="margin-top:12px">
+      <button class="cta" onclick="closeThank()">Close</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ---------- CONFIG: replace these with real details ---------- */
-const UPI_ID = 'bezubaan@upi';                // your UPI (replace)
+/* ----------------- CONFIG ----------------- */
+const UPI_ID = 'asharma9166160@okhdfcbank';     // your UPI
 const ORG_NAME = 'Bezubaan';
-const EMERGENCY_WA = '919166160770';          // WhatsApp everywhere (country code + number, no +)
-/* ------------------------------------------------------------- */
+const EMERGENCY_WA = '919166160770';            // WhatsApp
+/* ------------------------------------------ */
 
-/* Demo store */
+/* Demo content (replace with real data) */
 const donors = [
   {name:'Aarav', city:'Mumbai', amount:100},
   {name:'Riya', city:'Delhi', amount:50},
@@ -372,121 +285,131 @@ const animals = [
   {id:6,type:'Other', name:'Bunny', city:'Pune', age:'1y', img:'https://images.unsplash.com/photo-1546527868-ccb7ee7dfa6a?q=80&w=900&auto=format&fit=crop', story:'Rescued rabbit; needs quiet home.'},
 ];
 
-const store = JSON.parse(localStorage.getItem('bezubaan2')||'{}');
+/* persistent store */
+const store = JSON.parse(localStorage.getItem('bezubaan_final')||'{}');
 if(!store.impact){
-  store.impact = {
-    meals: 3420,    // lifetime meals
-    treat: 870,
-    adopt: 328,
-    rescue: 540,    // lifetime rescues
-    month: {rescues: 42}, // this month
-    pocket:{meals:0,med:0,blanket:0},
-    majorAmt: 125000
-  };
+  store.impact = {meals:3420,treat:870,adopt:328,rescue:540,month:{rescues:42},pocket:{meals:0,med:0,blanket:0},majorAmt:125000};
 }
-save(); // persist
+save();
+function save(){ localStorage.setItem('bezubaan_final', JSON.stringify(store)); }
 
-/* helpers */
-function save(){ localStorage.setItem('bezubaan2', JSON.stringify(store)); }
+/* UI helpers */
 function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'), 1800); }
 function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
 
-/* fun hearts on click */
+/* hearts */
 function burstHearts(e){
   const box = e.currentTarget.querySelector('#heartBox') || e.currentTarget;
   const h = document.createElement('div');
-  h.className='heart';
-  h.textContent='❤';
-  h.style.left = (e.offsetX||20) + 'px';
-  h.style.top  = (e.offsetY||20) + 'px';
-  h.style.transitionDuration = (600 + Math.random()*600)+'ms';
+  h.className='heart'; h.textContent='❤';
+  const ox = e.offsetX || 20, oy = e.offsetY || 20;
+  h.style.left = (ox)+'px'; h.style.top = (oy)+'px'; h.style.position='absolute';
   box.appendChild(h);
   requestAnimationFrame(()=>{h.classList.add('show'); h.style.transform=`translateY(-40px) scale(${1+Math.random()*0.4})`});
   setTimeout(()=>h.remove(), 900);
 }
 
-/* counters + donors */
-function setCount(id, val){
-  const el = document.getElementById(id);
-  const start = +el.textContent || 0, end = val;
-  const diff = end - start; const steps = 20, inc = diff/steps;
-  let i=0; const t=setInterval(()=>{ i++; el.textContent = Math.round(start + inc*i); if(i>=steps) clearInterval(t); }, 18);
-}
-function renderKPI(){
-  const k = store.impact;
-  setCount('kRescue', k.month.rescues);
-  setCount('kMeals',  k.meals + k.pocket.meals);
-  setCount('kTreat',  k.treat);
-  setCount('kAdopt',  k.adopt);
-  setCount('pkMeals', k.pocket.meals);
-  setCount('pkMed',   k.pocket.med);
-  setCount('pkBlanket',k.pocket.blanket);
-  const target = 200000;
-  const pct = Math.min(100, Math.round((k.majorAmt/target)*100));
-  document.getElementById('majorProgress').style.width = pct + '%';
-  const t = donors.map(d=>`${d.name} (${d.city}) ₹${d.amount}`).join(' • ');
-  document.getElementById('donorTicker').textContent = 'Recent donors: ' + t;
+/* confetti */
+function confetti(){
+  const N=16, body=document.body, fr=document.createDocumentFragment();
+  for(let i=0;i<N;i++){
+    const s=document.createElement('span');
+    s.style.position='fixed'; s.style.zIndex=60; s.style.left=(20+Math.random()*60)+'vw'; s.style.top='-10px';
+    s.style.width=s.style.height=(6+Math.random()*6)+'px';
+    s.style.background = ['#ff995c','#ffcf87','#ffd2b8','#9fe3b4'][Math.floor(Math.random()*4)];
+    s.style.transform=`rotate(${Math.random()*360}deg)`; s.style.borderRadius = Math.random()>.5?'2px':'50%';
+    s.style.transition=`transform ${800+Math.random()*1200}ms linear, top ${900+Math.random()*1400}ms ease-out, opacity 300ms`;
+    fr.appendChild(s);
+    requestAnimationFrame(()=>{ s.style.top='100vh'; s.style.transform += ` translateY(${80+Math.random()*60}vh) rotate(${Math.random()*360}deg)`; });
+    setTimeout(()=>s.style.opacity='0', 1200); setTimeout(()=>s.remove(), 1800);
+  }
+  body.appendChild(fr);
 }
 
-/* UPI deep link */
-function upiDeepLink(amount, note){
-  const payee = encodeURIComponent(UPI_ID);
-  const tx = 'BZB' + Date.now();
-  const url = `upi://pay?pa=${payee}&pn=${encodeURIComponent(ORG_NAME)}&am=${amount}&tn=${encodeURIComponent(note)}&cu=INR&tr=${tx}`;
-  return url;
+/* thank modal */
+function showThank(){ document.getElementById('thankModal').classList.add('show'); }
+function closeThank(){ document.getElementById('thankModal').classList.remove('show'); }
+
+/* counters + donors ticker */
+function setCount(id,val){ const el=document.getElementById(id); const start=+el.textContent||0; const end=val; const diff=end-start; const steps=20,inc=diff/steps; let i=0; const t=setInterval(()=>{ i++; el.textContent=Math.round(start+inc*i); if(i>=steps) clearInterval(t); },18); }
+function renderKPI(){ const k=store.impact; setCount('kRescue', k.month.rescues); setCount('kMeals', k.meals + k.pocket.meals); setCount('kTreat', k.treat); setCount('kAdopt', k.adopt); setCount('pkMeals', k.pocket.meals); setCount('pkMed', k.pocket.med); setCount('pkBlanket', k.pocket.blanket); const target=200000; const pct=Math.min(100, Math.round((k.majorAmt/target)*100)); document.getElementById('majorProgress').style.width = pct + '%'; const t = donors.map(d=>`${d.name} (${d.city}) ₹${d.amount}`).join(' • '); document.getElementById('donorTicker').textContent = 'Recent donors: ' + t; }
+
+/* UPI helper (create UPI URI and QR link) */
+function upiUri(amount, note){
+  const pa = encodeURIComponent(UPI_ID);
+  const pn = encodeURIComponent(ORG_NAME);
+  const am = amount ? `&am=${encodeURIComponent(amount)}` : '';
+  const tn = note ? `&tn=${encodeURIComponent(note)}` : '';
+  return `upi://pay?pa=${pa}&pn=${pn}${am}${tn}&cu=INR`;
 }
+function upiWebUri(amount, note){
+  // same but no encoding of scheme - for QR generation we include entire upi uri encoded
+  return encodeURIComponent(upiUri(amount,note));
+}
+
+/* direct quick pay (Major Pay button) */
+function directQuickPay(e){
+  e.preventDefault();
+  // open UPI link for a single default (no amount) to let user enter in app
+  const uri = upiUri('', 'Support Bezubaan');
+  // show animation & then open
+  confetti(); burstHearts({currentTarget: document.querySelector('.logo'), offsetX:40, offsetY:20});
+  showThank();
+  setTimeout(()=>{ window.location.href = uri; }, 600);
+}
+
+/* payUPI called by buttons */
 function payUPI(amount, note){
-  window.location.href = upiDeepLink(amount, note);
+  // show confetti & thanks then redirect to UPI after a tiny delay so the donor sees the effect
+  confetti();
+  burstHearts({currentTarget: document.querySelector('.logo'), offsetX:40, offsetY:20});
+  showThank();
   // optimistic local update
-  store.impact.majorAmt += amount; save(); renderKPI();
-  confetti(); toast('Thank you for helping ❤️');
+  if(amount >= 100) store.impact.majorAmt += amount;
+  if(note && note.toLowerCase().includes('meal')) { store.impact.pocket.meals += 1; store.impact.meals += 1; }
+  if(note && note.toLowerCase().includes('vaccine')) store.impact.pocket.med += 1;
+  if(note && note.toLowerCase().includes('blanket')) store.impact.pocket.blanket += 1;
+  save(); renderKPI();
+  setTimeout(()=>{ window.location.href = upiUri(amount,note); }, 600);
 }
+
+/* custom payment prompt */
 function customPay(){
   const amt = parseInt(prompt('Enter amount in ₹ (INR):', '500')||'0',10);
-  if(amt>0) payUPI(amt,'Major Support');
+  if(amt>0) payUPI(amt,'Custom Donation');
 }
 
-/* Pocket help */
-function pocket(kind, rupees){
-  window.location.href = upiDeepLink(rupees, 'Pocket Help: '+kind);
-  if(kind==='meal'){ store.impact.pocket.meals += 1; store.impact.meals += 1; }
-  if(kind==='med'){ store.impact.pocket.med += 1; }
-  if(kind==='blanket'){ store.impact.pocket.blanket += 1; }
-  save(); renderKPI(); confetti(); toast('Pocket help sent 🐾');
+/* open QR dialog (simple new tab to generated QR) */
+function openQrDialog(){
+  const upiFull = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(ORG_NAME)}&cu=INR`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(upiFull)}`;
+  window.open(qrUrl,'_blank');
 }
 
-/* Animals */
+/* animals */
 function renderAnimals(){
   const type = document.getElementById('filterType').value;
   const city = document.getElementById('filterCity').value;
-  const list = document.getElementById('animalList');
-  list.innerHTML = '';
-  animals.filter(a => (!type||a.type===type) && (!city||a.city===city))
-    .forEach(a=>{
-      const el = document.createElement('div');
-      el.className='card animal reveal';
-      el.innerHTML = `
-        <img alt="${a.type} ${a.name}" src="${a.img}">
-        <div>
-          <div class="flex" style="align-items:center;justify-content:space-between">
-            <div><b>${a.name}</b> • <span class="muted">${a.type} • ${a.age}</span></div>
-            <span class="pill">${a.city}</span>
-          </div>
-          <div class="muted" style="margin:4px 0 8px">${a.story}</div>
-          <div class="flex">
-            <button class="btn ok" onclick="adopt('${a.name}','${a.type}','${a.city}')">Adopt / Foster</button>
-            <button class="btn" onclick="sponsor('${a.name}','${a.type}')">Sponsor ₹500</button>
-            <a class="btn" href="https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent('Info about '+a.name)}" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
+  const list = document.getElementById('animalList'); list.innerHTML='';
+  animals.filter(a => (!type||a.type===type) && (!city||a.city===city)).forEach(a=>{
+    const el=document.createElement('div'); el.className='card animal reveal';
+    el.innerHTML = `
+      <img alt="${a.type} ${a.name}" src="${a.img}">
+      <div>
+        <div class="flex" style="align-items:center;justify-content:space-between">
+          <div><b>${a.name}</b> • <span class="muted">${a.type} • ${a.age}</span></div>
+          <span class="pill">${a.city}</span>
         </div>
-      `;
-      list.appendChild(el);
-    });
-  if(!list.children.length){
-    const el = document.createElement('div');
-    el.className='muted'; el.textContent='No animals match the filters right now.';
+        <div class="muted" style="margin:4px 0 8px">${a.story}</div>
+        <div class="flex">
+          <button class="btn ok" onclick="adopt('${a.name}','${a.type}','${a.city}')">Adopt / Foster</button>
+          <button class="btn" onclick="sponsor('${a.name}','${a.type}')">Sponsor ₹500</button>
+          <a class="btn" href="https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent('Info about '+a.name)}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>`;
     list.appendChild(el);
-  }
+  });
+  if(!list.children.length){ const el=document.createElement('div'); el.className='muted'; el.textContent='No animals match the filters right now.'; list.appendChild(el); }
   revealScan();
 }
 function adopt(name,type,city){
@@ -494,104 +417,32 @@ function adopt(name,type,city){
   window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(msg)}`,'_blank');
   toast('Opening WhatsApp…');
 }
-function sponsor(name,type){
-  payUPI(500, `Sponsorship for ${name} (${type})`);
-}
+function sponsor(name,type){ payUPI(500, `Sponsorship for ${name} (${type})`); }
 
-/* Rescue */
-function previewImg(e){
-  const f = e.target.files[0]; if(!f) return;
-  const img = document.getElementById('preview');
-  img.src = URL.createObjectURL(f); img.style.display='block';
-}
-function getGeo(){
-  if(!navigator.geolocation){ toast('Geolocation not supported'); return; }
-  navigator.geolocation.getCurrentPosition(pos=>{
-    const {latitude,longitude} = pos.coords;
-    const str = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
-    document.getElementById('loc').value = str;
-    toast('Location captured ✅');
-  }, ()=>toast('Location permission denied'));
-}
-function submitRescue(e){
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const payload = Object.fromEntries(fd.entries());
-  console.log('Rescue case:', payload);
-  // optimistic impact
-  store.impact.rescue += 1;
-  store.impact.month.rescues += 1;
-  save(); renderKPI();
-  toast('Rescue alert logged. Thank you!');
-  // open WhatsApp with prefill
-  const text =
-`Rescue Alert:
-Type: ${fd.get('type')}
-City: ${fd.get('city')}
-Desc: ${fd.get('desc')}
-Reporter: ${fd.get('name')} (${fd.get('phone')})
-Location: ${fd.get('loc') || 'not provided'}`;
-  window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(text)}`,'_blank');
-}
+/* rescue */
+function previewImg(e){ const f=e.target.files[0]; if(!f) return; const img=document.getElementById('preview'); img.src=URL.createObjectURL(f); img.style.display='block'; }
+function getGeo(){ if(!navigator.geolocation){ toast('Geolocation not supported'); return; } navigator.geolocation.getCurrentPosition(pos=>{ const {latitude,longitude}=pos.coords; document.getElementById('loc').value = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`; toast('Location captured ✅'); }, ()=>toast('Location permission denied')); }
+function submitRescue(e){ e.preventDefault(); const fd=new FormData(e.target); const payload=Object.fromEntries(fd.entries()); console.log('Rescue case:', payload); store.impact.rescue += 1; store.impact.month.rescues += 1; save(); renderKPI(); toast('Rescue alert logged. Thank you!'); const text=`Rescue Alert:%0AType: ${fd.get('type')}%0ACity: ${fd.get('city')}%0ADesc: ${fd.get('desc')}%0AReporter: ${fd.get('name')} (${fd.get('phone')})%0ALocation: ${fd.get('loc') || 'not provided'}`; window.open(`https://wa.me/${EMERGENCY_WA}?text=${text}`,'_blank'); }
 
-/* Jobs */
-function applyJob(e){
-  e.preventDefault();
-  const fd = new FormData(e.target);
-  const msg = `Job Application:
-Name: ${fd.get('name')}
-Phone: ${fd.get('phone')}
-City: ${fd.get('city')}
-Role: ${fd.get('role')}
-Skills: ${fd.get('skills')}`;
-  console.log(msg); toast('Application received. We will contact you.');
-}
-function applyWhatsApp(){
-  const f = document.getElementById('jobForm');
-  const fd = new FormData(f);
-  const text =
-`Bezubaan Job Application
-Name: ${fd.get('name')}
-Phone: ${fd.get('phone')}
-City: ${fd.get('city')}
-Role: ${fd.get('role')}
-Skills: ${fd.get('skills')}`;
-  window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(text)}`,'_blank');
-}
+/* jobs */
+function applyJob(e){ e.preventDefault(); const fd=new FormData(e.target); const msg=`Job Application:%0AName: ${fd.get('name')}%0APhone: ${fd.get('phone')}%0ACity: ${fd.get('city')}%0ARole: ${fd.get('role')}%0ASkills: ${fd.get('skills')}`; window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(msg)}`,'_blank'); toast('Opened WhatsApp for application'); }
+function applyWhatsApp(){ const f=document.getElementById('jobForm'); const fd=new FormData(f); const text=`Bezubaan Job Application%0AName: ${fd.get('name')}%0APhone: ${fd.get('phone')}%0ACity: ${fd.get('city')}%0ARole: ${fd.get('role')}%0ASkills: ${fd.get('skills')}`; window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(text)}`,'_blank'); }
 
-/* Confetti (tiny VFX) */
-function confetti(){
-  const N=16, body=document.body, fr=document.createDocumentFragment();
-  for(let i=0;i<N;i++){
-    const s=document.createElement('span');
-    s.style.position='fixed'; s.style.zIndex=60;
-    s.style.left=(Math.random()*100)+'vw'; s.style.top='-10px';
-    s.style.width=s.style.height=(6+Math.random()*6)+'px';
-    s.style.background = ['#ff995c','#ffcf87','#ffd2b8','#9fe3b4'][Math.floor(Math.random()*4)];
-    s.style.transform=`rotate(${Math.random()*360}deg)`;
-    s.style.borderRadius = Math.random()>.5?'2px':'50%';
-    s.style.transition=`transform ${800+Math.random()*1200}ms linear, top ${900+Math.random()*1400}ms ease-out, opacity 300ms`;
-    fr.appendChild(s);
-    requestAnimationFrame(()=>{
-      s.style.top='100vh';
-      s.style.transform += ` translateY(${80+Math.random()*60}vh) rotate(${Math.random()*360}deg)`;
-    });
-    setTimeout(()=>s.style.opacity='0', 1200);
-    setTimeout(()=>s.remove(), 1800);
-  }
-  body.appendChild(fr);
-}
+/* volunteer quick */
+function quickVolunteer(){ const n=document.getElementById('vName')?.value.trim(); const c=document.getElementById('vCity')?.value.trim(); if(!n||!c){ toast('Please add name & city'); return; } const text=`Volunteer for a Day: ${n} from ${c}`; window.open(`https://wa.me/${EMERGENCY_WA}?text=${encodeURIComponent(text)}`,'_blank'); toast('Added to today’s roster (WhatsApp)'); }
 
-/* Scroll reveal */
-const io = new IntersectionObserver((entries)=>{
-  for(const e of entries){ if(e.isIntersecting) e.target.classList.add('show'); }
-},{threshold:.08});
+/* reveal scan */
+const io = new IntersectionObserver((entries)=>{ for(const e of entries){ if(e.isIntersecting) e.target.classList.add('show'); } },{threshold:.08});
 function revealScan(){ document.querySelectorAll('.reveal').forEach(el=>io.observe(el)); }
 
-/* INIT */
+/* init */
 function init(){
   document.getElementById('upiShow').textContent = UPI_ID;
   document.getElementById('upiShow2').textContent = UPI_ID;
+  document.getElementById('upiText').textContent = UPI_ID;
+  // build QR for major (full UPI URI)
+  const upiFull = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(ORG_NAME)}&cu=INR`;
+  document.getElementById('qrMajor').src = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(upiFull)}`;
   renderKPI(); renderAnimals(); revealScan();
 }
 init();
